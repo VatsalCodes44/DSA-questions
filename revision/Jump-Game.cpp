@@ -5,15 +5,13 @@ using namespace std;
 class Solution {
 public:
     bool canJump(vector<int>& nums) {
-        int maxIdx = 0;
-        int i = 0;
+        int n = nums.size();
+        int maxReach = 0;
 
-        do {
-            int currMax = i+nums[i];
-            if (maxIdx < currMax) maxIdx = currMax;
-            if (maxIdx >= nums.size()-1) return true;
-            i++;
-        } while (i <= maxIdx);
+        for (int i = 0; i <= maxReach; i++) {
+            maxReach = max(maxReach, i + nums[i]);
+            if (maxReach >= n - 1) return true;
+        }
         return false;
     }
 };
