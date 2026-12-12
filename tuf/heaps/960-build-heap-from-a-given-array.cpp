@@ -4,19 +4,21 @@ using namespace std;
 
 class Solution {
 public:
+    void heapify(vector<int>& arr, int n, int i) {
+        int left = i*2+1;
+        int right = i*2+2;
+        int smallest = i;
+        if (left <= n && arr[left] < arr[smallest]) smallest = left;
+        if (right <= n && arr[right] < arr[smallest]) smallest = right;
+
+        if (i != smallest) {
+            swap(arr[smallest], arr[i]);
+            heapify(arr, n, smallest);
+        }
+    }
     void buildMinHeap(vector<int> &nums) {
-        int i = 1;
-        while (i < nums.size()) {
-            int idx = i;
-            while (idx > 0) {
-                int parent = (idx-1)/2;
-                if (nums[parent] > nums[idx]) {
-                    swap(nums[parent], nums[idx]);
-                    idx = parent;
-                }
-                else break;
-            }
-            i++;
+        for (int i = nums.size()/2-1; i>=0; i--) {
+            heapify(nums, nums.size()-1, i);
         }
     }
 };
