@@ -45,7 +45,7 @@ public:
         q.push(start);
         visited[start] = 1;
 
-        while (!q.empty()) {
+         while (!q.empty()) {
             int top = q.front();
             ans.push_back(top);
             q.pop();
