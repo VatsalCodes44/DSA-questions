@@ -5,12 +5,12 @@ using namespace std;
 class Solution {
 public:
     int numIslands(vector<vector<char>>& grid) {
-        int m = grid.size(), n = grid[0].size();
+        size_t m = grid.size(), n = grid[0].size();
         int count = 0;
-        queue<int> q;
+        queue<size_t> q;
 
-        auto visit = [&](int x, int y) {
-            if (x < 0 || x >= m || y < 0 || y >= n || grid[x][y] != '1') return;
+        auto visit = [&](size_t x, size_t y) {
+            if (x >= m || y >= n || grid[x][y] != '1') return;
             grid[x][y] = '0';
             q.push(x * n + y);
         };
@@ -21,7 +21,7 @@ public:
                 count++;
                 visit(i, j);
                 while (!q.empty()) {
-                    int x = q.front() / n, y = q.front() % n;
+                    size_t x = q.front() / n, y = q.front() % n;
                     q.pop();
                     visit(x - 1, y);
                     visit(x + 1, y);
